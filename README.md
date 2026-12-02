@@ -15,7 +15,7 @@ O **DevFlow** é uma aplicação web Full-Stack desenvolvida para o gerenciament
 ## Como Executar o Projeto
 
 ### 1. Configurar o Banco de Dados
-1. Abra o seu gerenciador MySQL (MySQL Workbench, phpMyAdmin ou terminal).
+1. Abra o seu gerenciador MySQL.
 2. Importe ou execute o conteúdo do arquivo `database.sql` para criar o banco de dados `devflow_db` e a tabela `projetos`.
 
 ### 2. Iniciar o Back-end
