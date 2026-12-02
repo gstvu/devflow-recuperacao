@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DevFlow - Gestão de Projetos e Produtividade</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <h1>DevFlow</h1>
+        <button id="btnTema" type="button">Ativar Escuro</button>
+    </header>
+
+    <main class="container">
+        <!-- Painel Superior: Orçamento e Pomodoro -->
+        <section class="paineis-superiores">
+            <!-- Controle de Orçamento -->
+            <div class="card">
+                <h2>Controle de Orçamento Global</h2>
+                <p><strong>Limite Global:</strong> R$ 5.000,00</p>
+                <p><strong>Total Alocado:</strong> R$ <span id="totalAlocado">0.00</span></p>
+                <p><strong>Saldo Disponível:</strong> R$ <span id="saldoDisponivel">5000.00</span></p>
+                
+                <div id="alertaOrcamento" class="tarja-alerta">
+                    ⚠️ Atenção: O total alocado atingiu ou ultrapassou 80% do orçamento global!
+                </div>
+            </div>
+
+            <!-- Cronômetro Pomodoro -->
+            <div class="card pomodoro-card">
+                <h2>Foco no Projeto (Pomodoro)</h2>
+                <div id="visorPomodoro" class="visor">25:00</div>
+                <div id="msgPomodoro" class="msg-pomodoro"></div>
+                
+                <div class="controles-pomodoro">
+                    <button id="btnIniciar" type="button">Iniciar</button>
+                    <button id="btnPausar" type="button">Pausar</button>
+                    <button id="btnReiniciar" type="button">Reiniciar</button>
+                </div>
+
+                <div class="preset-pomodoro">
+                    <button class="btn-tempo" data-minutos="25" type="button">25 min (Padrão)</button>
+                    <button class="btn-tempo" data-minutos="1" type="button">1 min (Teste)</button>
+                </div>
+
+                <p class="ciclos">Ciclos concluídos na sessão: <strong id="contadorCiclos">0</strong></p>
+            </div>
+        </section>
+
+        <!-- Formulário de Cadastro / Edição -->
+        <section class="card">
+            <h2 id="tituloForm">Cadastrar Novo Projeto</h2>
+            <form id="formProjeto">
+                <input type="hidden" id="projetoId">
+
+                <div class="campo">
+                    <label for="codigo">Código do Projeto (ex: PRJ-001):</label>
+                    <input type="text" id="codigo" maxlength="20" required>
+                </div>
+
+                <div class="campo">
+                    <label for="titulo">Título:</label>
+                    <input type="text" id="titulo" maxlength="100" required>
+                </div>
+
+                <div class="campo">
+                    <label for="descricao">Descrição (1 a 140 caracteres):</label>
+                    <textarea id="descricao" rows="3" required></textarea>
+                    <small>Caracteres restantes: <span id="contadorCaracteres">140</span></small>
+                </div>
+
+                <div class="campo">
+                    <label for="orcamento">Orçamento (R$):</label>
+                    <input type="number" id="orcamento" step="0.01" required>
+                </div>
+
+                <div class="campo">
+                    <label for="chave_acesso">Chave de Acesso:</label>
+                    <div class="input-senha-wrapper">
+                        <input type="password" id="chave_acesso" maxlength="50" required>
+                        <button type="button" id="btnOlho" title="Segure para ver a senha">👁️</button>
+                    </div>
+                    <div class="barra-forca-container">
+                        <div id="barraForca" class="barra-forca"></div>
+                    </div>
+                    <small id="textoForca">Força: Digite pelo menos 4 caracteres</small>
+                </div>
+
+                <div class="botoes-form">
+                    <button type="submit" id="btnSalvar" disabled>Salvar Projeto</button>
+                    <button type="button" id="btnCancelarEdicao" class="oculto">Cancelar Edição</button>
+                </div>
+            </form>
+        </section>
+
+        <!-- Tabela de Listagem -->
+        <section class="card">
+            <h2>Projetos Cadastrados</h2>
+            <div class="tabela-responsiva">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Código</th>
+                            <th>Título</th>
+                            <th>Descrição</th>
+                            <th>Orçamento</th>
+                            <th>Ações</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tabelaProjetos">
+                        <!-- Preenchido via JS -->
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>

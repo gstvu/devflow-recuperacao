@@ -1,0 +1,224 @@
+:root {
+    --bg-body: #f4f6f9;
+    --bg-card: #ffffff;
+    --text-color: #222222;
+    --border-color: #dddddd;
+    --primary: #0056b3;
+    --primary-hover: #004494;
+}
+
+body.modo-escuro {
+    --bg-body: #121212;
+    --bg-card: #1e1e1e;
+    --text-color: #f0f0f0;
+    --border-color: #333333;
+    --primary: #3b82f6;
+    --primary-hover: #2563eb;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: var(--bg-body);
+    color: var(--text-color);
+    transition: background-color 0.3s, color 0.3s;
+}
+
+header {
+    background-color: var(--primary);
+    color: #fff;
+    padding: 1rem 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.container {
+    max-width: 1100px;
+    margin: 2rem auto;
+    padding: 0 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.paineis-superiores {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+}
+
+@media (max-width: 768px) {
+    .paineis-superiores {
+        grid-template-columns: 1fr;
+    }
+}
+
+.card {
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    padding: 1.5rem;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+}
+
+.card h2 {
+    margin-bottom: 1rem;
+    font-size: 1.25rem;
+}
+
+/* Tarja de Alerta de Orçamento */
+.tarja-alerta {
+    display: none;
+    margin-top: 1rem;
+    padding: 0.75rem;
+    background-color: #dc3545;
+    color: #fff;
+    border-radius: 4px;
+    font-weight: bold;
+}
+
+.tarja-alerta.visivel {
+    display: block;
+}
+
+/* Pomodoro */
+.pomodoro-card {
+    text-align: center;
+}
+
+.visor {
+    font-size: 3rem;
+    font-weight: bold;
+    margin: 0.5rem 0;
+}
+
+.msg-pomodoro {
+    color: #28a745;
+    font-weight: bold;
+    min-height: 1.2rem;
+    margin-bottom: 0.5rem;
+}
+
+.controles-pomodoro, .preset-pomodoro {
+    display: flex;
+    justify-content: center;
+    gap: 0.5rem;
+    margin-bottom: 0.75rem;
+}
+
+/* Formulário */
+.campo {
+    margin-bottom: 1rem;
+    display: flex;
+    flex-direction: column;
+}
+
+.campo label {
+    margin-bottom: 0.3rem;
+    font-weight: 600;
+}
+
+input, textarea {
+    padding: 0.6rem;
+    border: 1px solid var(--border-color);
+    border-radius: 4px;
+    background-color: var(--bg-body);
+    color: var(--text-color);
+}
+
+.input-senha-wrapper {
+    display: flex;
+    gap: 0.5rem;
+}
+
+.input-senha-wrapper input {
+    flex: 1;
+}
+
+/* Barra de Força da Senha */
+.barra-forca-container {
+    width: 100%;
+    height: 8px;
+    background-color: #ccc;
+    border-radius: 4px;
+    margin-top: 0.4rem;
+    overflow: hidden;
+}
+
+.barra-forca {
+    height: 100%;
+    width: 0%;
+    transition: width 0.3s, background-color 0.3s;
+}
+
+.barra-forca.fraca {
+    width: 33%;
+    background-color: #dc3545;
+}
+
+.barra-forca.media {
+    width: 66%;
+    background-color: #ffc107;
+}
+
+.barra-forca.forte {
+    width: 100%;
+    background-color: #28a745;
+}
+
+/* Botões */
+button {
+    padding: 0.6rem 1rem;
+    border: none;
+    border-radius: 4px;
+    background-color: var(--primary);
+    color: #fff;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+button:hover:not(:disabled) {
+    background-color: var(--primary-hover);
+}
+
+button:disabled {
+    background-color: #888;
+    cursor: not-allowed;
+    opacity: 0.7;
+}
+
+.oculto {
+    display: none;
+}
+
+/* Tabela */
+.tabela-responsiva {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 0.5rem;
+}
+
+th, td {
+    padding: 0.75rem;
+    text-align: left;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.btn-editar {
+    background-color: #f59e0b;
+    margin-right: 0.3rem;
+}
+
+.btn-excluir {
+    background-color: #dc3545;
+}
